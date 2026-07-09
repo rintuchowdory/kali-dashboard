@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import MetricsPanel from "./components/MetricsPanel"; // ← added
 
 // ── Particle Canvas ──────────────────────────────────────────────────────────
 function ParticleCanvas() {
@@ -288,6 +289,7 @@ export default function App() {
 
   const tabs = [
     { id: "dashboard", label: "Dashboard" },
+    { id: "metrics", label: "Metrics" }, // ← added
     { id: "terminal", label: "Terminal" },
     { id: "docker", label: "Docker" },
     { id: "pipeline", label: "CI/CD" },
@@ -401,6 +403,13 @@ export default function App() {
                 ))}
               </div>
             </div>
+          </div>
+        )}
+
+        {/* Metrics Tab */}
+        {tab === "metrics" && (
+          <div style={{ animation: "fadeIn 0.4s ease" }}>
+            <MetricsPanel />
           </div>
         )}
 
